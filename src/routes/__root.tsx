@@ -79,14 +79,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
+      { title: "reconnect" },
+      { name: "description", content: "Zero Waste Connect is a web application that reduces food waste by connecting food donors with those in need." },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { property: "og:title", content: "reconnect" },
+      { property: "og:description", content: "Zero Waste Connect is a web application that reduces food waste by connecting food donors with those in need." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:title", content: "reconnect" },
+      { name: "twitter:description", content: "Zero Waste Connect is a web application that reduces food waste by connecting food donors with those in need." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/ef7ea4f7-b2da-4fad-894b-9b59fde135e0/id-preview-055a8a8e--9c36e853-faaf-4fe0-8bd9-63905da183d6.lovable.app-1780898777630.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/ef7ea4f7-b2da-4fad-894b-9b59fde135e0/id-preview-055a8a8e--9c36e853-faaf-4fe0-8bd9-63905da183d6.lovable.app-1780898777630.png" },
     ],
     links: [
       {
