@@ -79,7 +79,12 @@ function NGODashboard() {
               </div>
               <div className="mt-3 space-y-1 text-xs text-muted-foreground">
                 <div className="flex items-center gap-2"><MapPin className="h-3.5 w-3.5" /> {d.pickupAddress}</div>
-                {d.expiryTime && <div className="flex items-center gap-2"><Clock className="h-3.5 w-3.5" /> Expires {new Date(d.expiryTime).toLocaleString()}</div>}
+                {d.expiryTime && (
+                  <div className={`flex items-center gap-2 ${isDonationExpired(d) ? "text-destructive font-medium" : ""}`}>
+                    <Clock className="h-3.5 w-3.5" />
+                    {isDonationExpired(d) ? "Expired" : `Expires ${new Date(d.expiryTime).toLocaleString()}`}
+                  </div>
+                )}
               </div>
               <div className="mt-3 flex items-center justify-between">
                 <span className="text-sm font-medium">{d.meals || "—"} meals • {d.quantity}</span>
