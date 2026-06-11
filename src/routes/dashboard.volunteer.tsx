@@ -7,7 +7,7 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { DashboardShell } from "@/components/dashboard/DashboardShell";
 import { useAuth } from "@/lib/auth-context";
-import { acceptPickup, listDonations, listPickups, updatePickup, type Donation, type Pickup } from "@/lib/api";
+import { acceptPickup, isDonationExpired, listDonations, listPickups, updatePickup, type Donation, type Pickup } from "@/lib/api";
 
 export const Route = createFileRoute("/dashboard/volunteer")({
   head: () => ({ meta: [{ title: "Volunteer — Zero Waste Connect" }] }),
@@ -22,7 +22,7 @@ function VolunteerDashboard() {
 
   const refresh = async () => {
     const accepted = await listDonations({ status: "accepted" });
-    setAvailable(accepted);
+    setAvailable(accepted.filter(d => !isDonationExpired(d)));
     setAllDonations(await listDonations());
     if (user) setMine(await listPickups({ volunteerId: user._id }));
   };

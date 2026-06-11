@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { DashboardShell } from "@/components/dashboard/DashboardShell";
-import { deleteDonation, deleteUser, listDonations, listPickups, listRequests, listUsers, type Donation, type FoodRequest, type Pickup, type User } from "@/lib/api";
+import { deleteDonation, deleteUser, isDonationExpired, listDonations, listPickups, listRequests, listUsers, type Donation, type FoodRequest, type Pickup, type User } from "@/lib/api";
 
 export const Route = createFileRoute("/dashboard/admin")({
   head: () => ({ meta: [{ title: "Admin — Zero Waste Connect" }] }),
@@ -84,7 +84,7 @@ function AdminDashboard() {
                   <tr key={d._id} className="border-t border-border">
                     <td className="py-2">{d.foodTitle}</td>
                     <td>{d.donorName ?? "—"}</td>
-                    <td><Badge variant="secondary" className="capitalize">{d.status}</Badge></td>
+                    <td><Badge variant={isDonationExpired(d) ? "destructive" : "secondary"} className="capitalize">{isDonationExpired(d) ? "expired" : d.status}</Badge></td>
                     <td className="text-right">
                       <Button size="icon" variant="ghost" onClick={async () => { await deleteDonation(d._id); toast.success("Donation removed"); refresh(); }}>
                         <Trash2 className="h-4 w-4" />

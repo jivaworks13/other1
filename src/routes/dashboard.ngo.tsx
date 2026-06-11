@@ -9,7 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { DashboardShell } from "@/components/dashboard/DashboardShell";
 import { useAuth } from "@/lib/auth-context";
-import { createRequest, listDonations, listRequests, type Donation, type FoodRequest } from "@/lib/api";
+import { createRequest, isDonationExpired, listDonations, listRequests, type Donation, type FoodRequest } from "@/lib/api";
 
 export const Route = createFileRoute("/dashboard/ngo")({
   head: () => ({ meta: [{ title: "NGO — Zero Waste Connect" }] }),
@@ -29,6 +29,7 @@ function NGODashboard() {
   useEffect(() => { refresh(); }, [user?._id]);
 
   const filtered = useMemo(() => donations.filter(d =>
+    !isDonationExpired(d) &&
     (cat === "All" || d.category === cat) &&
     (q === "" || d.foodTitle.toLowerCase().includes(q.toLowerCase()) || d.pickupAddress.toLowerCase().includes(q.toLowerCase()))
   ), [donations, q, cat]);
@@ -74,11 +75,16 @@ function NGODashboard() {
                   <div className="font-semibold">{d.foodTitle}</div>
                   <div className="text-xs text-muted-foreground">{d.donorName ?? "Donor"}</div>
                 </div>
-                <Badge variant="secondary">{d.category}</Badge>
+                <Badge variant={isDonationExpired(d) ? "destructive" : "secondary"}>{isDonationExpired(d) ? "Expired" : d.category}</Badge>
               </div>
               <div className="mt-3 space-y-1 text-xs text-muted-foreground">
                 <div className="flex items-center gap-2"><MapPin className="h-3.5 w-3.5" /> {d.pickupAddress}</div>
-                {d.expiryTime && <div className="flex items-center gap-2"><Clock className="h-3.5 w-3.5" /> Expires {new Date(d.expiryTime).toLocaleString()}</div>}
+                {d.expiryTime && (
+                  <div className={`flex items-center gap-2 ${isDonationExpired(d) ? "text-destructive font-medium" : ""}`}>
+                    <Clock className="h-3.5 w-3.5" />
+                    {isDonationExpired(d) ? "Expired" : `Expires ${new Date(d.expiryTime).toLocaleString()}`}
+                  </div>
+                )}
               </div>
               <div className="mt-3 flex items-center justify-between">
                 <span className="text-sm font-medium">{d.meals || "—"} meals • {d.quantity}</span>
