@@ -11,7 +11,7 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { DashboardShell } from "@/components/dashboard/DashboardShell";
 import { useAuth } from "@/lib/auth-context";
-import { createDonation, deleteDonation, listDonations, type Donation } from "@/lib/api";
+import { createDonation, deleteDonation, isDonationExpired, listDonations, type Donation } from "@/lib/api";
 
 export const Route = createFileRoute("/dashboard/donor")({
   head: () => ({ meta: [{ title: "Donor — Zero Waste Connect" }] }),
