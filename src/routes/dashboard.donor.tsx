@@ -49,10 +49,10 @@ function DonorDashboard() {
   };
 
   const groups = {
-    active: donations.filter(d => d.status === "active"),
-    accepted: donations.filter(d => d.status === "accepted"),
+    active: donations.filter(d => d.status === "active" && !isDonationExpired(d)),
+    accepted: donations.filter(d => d.status === "accepted" && !isDonationExpired(d)),
     completed: donations.filter(d => d.status === "completed"),
-    expired: donations.filter(d => d.status === "expired"),
+    expired: donations.filter(d => isDonationExpired(d) && d.status !== "completed"),
   };
 
   return (
