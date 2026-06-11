@@ -115,6 +115,8 @@ export function isDonationExpired(donation: Pick<Donation, "expiryTime">): boole
   if (!donation.expiryTime) return false;
   return new Date(donation.expiryTime).getTime() < Date.now();
 }
+
+export async function register(input: {
   name: string; email: string; phone?: string; password: string; address?: string; role: Role;
 }): Promise<{ user: User; token: string }> {
   if (!isMock()) {
