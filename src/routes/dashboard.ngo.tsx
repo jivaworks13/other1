@@ -75,7 +75,7 @@ function NGODashboard() {
                   <div className="font-semibold">{d.foodTitle}</div>
                   <div className="text-xs text-muted-foreground">{d.donorName ?? "Donor"}</div>
                 </div>
-                <Badge variant="secondary">{d.category}</Badge>
+                <Badge variant={isDonationExpired(d) ? "destructive" : "secondary"}>{isDonationExpired(d) ? "Expired" : d.category}</Badge>
               </div>
               <div className="mt-3 space-y-1 text-xs text-muted-foreground">
                 <div className="flex items-center gap-2"><MapPin className="h-3.5 w-3.5" /> {d.pickupAddress}</div>
