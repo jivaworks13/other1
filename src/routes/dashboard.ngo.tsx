@@ -29,6 +29,7 @@ function NGODashboard() {
   useEffect(() => { refresh(); }, [user?._id]);
 
   const filtered = useMemo(() => donations.filter(d =>
+    !isDonationExpired(d) &&
     (cat === "All" || d.category === cat) &&
     (q === "" || d.foodTitle.toLowerCase().includes(q.toLowerCase()) || d.pickupAddress.toLowerCase().includes(q.toLowerCase()))
   ), [donations, q, cat]);
