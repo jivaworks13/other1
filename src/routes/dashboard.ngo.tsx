@@ -9,7 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { DashboardShell } from "@/components/dashboard/DashboardShell";
 import { useAuth } from "@/lib/auth-context";
-import { createRequest, listDonations, listRequests, type Donation, type FoodRequest } from "@/lib/api";
+import { createRequest, isDonationExpired, listDonations, listRequests, type Donation, type FoodRequest } from "@/lib/api";
 
 export const Route = createFileRoute("/dashboard/ngo")({
   head: () => ({ meta: [{ title: "NGO — Zero Waste Connect" }] }),

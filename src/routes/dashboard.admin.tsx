@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { DashboardShell } from "@/components/dashboard/DashboardShell";
-import { deleteDonation, deleteUser, listDonations, listPickups, listRequests, listUsers, type Donation, type FoodRequest, type Pickup, type User } from "@/lib/api";
+import { deleteDonation, deleteUser, isDonationExpired, listDonations, listPickups, listRequests, listUsers, type Donation, type FoodRequest, type Pickup, type User } from "@/lib/api";
 
 export const Route = createFileRoute("/dashboard/admin")({
   head: () => ({ meta: [{ title: "Admin — Zero Waste Connect" }] }),
