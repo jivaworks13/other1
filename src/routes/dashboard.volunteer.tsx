@@ -22,7 +22,7 @@ function VolunteerDashboard() {
 
   const refresh = async () => {
     const accepted = await listDonations({ status: "accepted" });
-    setAvailable(accepted);
+    setAvailable(accepted.filter(d => !isDonationExpired(d)));
     setAllDonations(await listDonations());
     if (user) setMine(await listPickups({ volunteerId: user._id }));
   };
