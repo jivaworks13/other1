@@ -111,7 +111,10 @@ function seedIfEmpty() {
 seedIfEmpty();
 
 // ---- Auth ----
-export async function register(input: {
+export function isDonationExpired(donation: Pick<Donation, "expiryTime">): boolean {
+  if (!donation.expiryTime) return false;
+  return new Date(donation.expiryTime).getTime() < Date.now();
+}
   name: string; email: string; phone?: string; password: string; address?: string; role: Role;
 }): Promise<{ user: User; token: string }> {
   if (!isMock()) {
